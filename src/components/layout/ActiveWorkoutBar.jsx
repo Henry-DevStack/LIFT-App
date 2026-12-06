@@ -51,7 +51,7 @@ export default function ActiveWorkoutBar() {
         transition={{ type: "spring", stiffness: 320, damping: 30 }}
         whileTap={{ scale: 0.98 }}
         onClick={() => navigate(`/treinos/${session.workoutId}/executar`)}
-        className="fixed bottom-[68px] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[448px] z-40 bg-accent text-bg rounded-xl2 px-4 py-2.5 flex items-center gap-3 shadow-lg shadow-black/30"
+        className="fixed bottom-[86px] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-[448px] z-40 bg-accent text-bg rounded-2xl px-4 py-2.5 flex items-center gap-3 shadow-lg shadow-black/40 border border-white/20"
       >
         <span className="relative flex h-2 w-2 shrink-0">
           <motion.span

@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Home, Dumbbell, Utensils, TrendingUp, Sparkles } from "lucide-react";
 import HomePage from "./pages/HomePage";
 import WorkoutsPage from "./pages/WorkoutsPage";
-import WorkoutEditorPage from "./pages/WorkoutEditorPage";
 import WorkoutRunPage from "./pages/WorkoutRunPage";
 import NutritionPage from "./pages/NutritionPage";
 import EvolutionPage from "./pages/EvolutionPage";
@@ -17,7 +16,6 @@ import AppearanceSettings from "./pages/settings/AppearanceSettings";
 import SupplementsSettings from "./pages/settings/SupplementsSettings";
 import AssistantSettings from "./pages/settings/AssistantSettings";
 import BackupSettings from "./pages/settings/BackupSettings";
-import ActiveWorkoutBar from "./components/layout/ActiveWorkoutBar";
 import OfflineIndicator from "./components/layout/OfflineIndicator";
 import WelcomeTour from "./components/widgets/WelcomeTour";
 import { auth } from "./services/auth";
@@ -26,16 +24,16 @@ import { initTheme } from "./services/theme";
 
 const tabs = [
   { to: "/", icon: Home, label: "Início", end: true },
-  { to: "/treinos", icon: Dumbbell, label: "Treinos" },
-  { to: "/alimentacao", icon: Utensils, label: "Alimentação" },
   { to: "/evolucao", icon: TrendingUp, label: "Evolução" },
-  { to: "/assistente", icon: Sparkles, label: "Assistente" },
+  { to: "/treinos", icon: Dumbbell, label: "Treino" },
+  { to: "/alimentacao", icon: Utensils, label: "Dieta" },
+  { to: "/assistente", icon: Sparkles, label: "IA" },
 ];
 
 function TabBar() {
   const location = useLocation();
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-surface/95 backdrop-blur border-t border-border px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 flex justify-around z-50">
+    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-bg/90 backdrop-blur-xl border-t border-border/80 px-2 pb-[max(0.6rem,env(safe-area-inset-bottom))] pt-1.5 flex justify-around items-center z-50">
       {tabs.map(({ to, icon: Icon, label, end }) => {
         const isActive = end ? location.pathname === to : location.pathname.startsWith(to);
         return (
@@ -43,22 +41,22 @@ function TabBar() {
             key={to}
             to={to}
             end={end}
-            className="relative flex flex-col items-center gap-1 px-2 py-1.5 rounded-xl2 active:scale-95 transition-transform duration-100"
+            className="relative flex-1 flex flex-col items-center gap-1 py-1.5 active:scale-95 transition-transform duration-100"
           >
             {isActive && (
               <motion.div
                 layoutId="tab-indicator"
-                className="absolute inset-0 bg-surface2 rounded-xl2 -z-10"
+                className="absolute -top-1.5 w-10 h-[3px] rounded-full bg-accent shadow-[0_0_10px_rgb(var(--accent-rgb)/0.75)]"
                 transition={{ type: "spring", stiffness: 500, damping: 35 }}
               />
             )}
             <motion.div
-              animate={isActive ? { scale: [1, 1.22, 1.08], y: [0, -2, 0] } : { scale: 1, y: 0 }}
+              animate={isActive ? { scale: [1, 1.15, 1.05], y: [0, -1, 0] } : { scale: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 18 }}
             >
-              <Icon size={20} strokeWidth={2} className={isActive ? "text-accent" : "text-textSecondary"} />
+              <Icon size={19} strokeWidth={isActive ? 2.3 : 1.9} className={isActive ? "text-accent" : "text-textSecondary"} />
             </motion.div>
-            <span className={`text-[9px] font-medium tracking-wide ${isActive ? "text-accent" : "text-textSecondary"}`}>
+            <span className={`text-[10px] font-medium tracking-wide ${isActive ? "text-accent font-semibold" : "text-textSecondary"}`}>
               {label}
             </span>
           </NavLink>
@@ -81,8 +79,8 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Page><HomePage /></Page>} />
         <Route path="/treinos" element={<Page><WorkoutsPage /></Page>} />
-        <Route path="/treinos/novo" element={<Page><WorkoutEditorPage /></Page>} />
-        <Route path="/treinos/:id/editar" element={<Page><WorkoutEditorPage /></Page>} />
+        <Route path="/treinos/novo" element={<Page fade><WorkoutRunPage /></Page>} />
+        <Route path="/treinos/:id/editar" element={<Page fade><WorkoutRunPage /></Page>} />
         <Route path="/treinos/:id/executar" element={<Page fade><WorkoutRunPage /></Page>} />
         <Route path="/alimentacao" element={<Page><NutritionPage /></Page>} />
         <Route path="/evolucao" element={<Page><EvolutionPage /></Page>} />
@@ -120,18 +118,14 @@ function Shell() {
   // A barra inferior some na execução do treino (onde cobria o botão de
   // ação) e nas telas de configuração, que têm navegação própria de voltar.
   const hideTabBar =
-    /^\/treinos\/[^/]+\/executar$/.test(location.pathname) ||
+    location.pathname === "/treinos/novo" ||
+    /^\/treinos\/[^/]+\/(executar|editar)$/.test(location.pathname) ||
     location.pathname.startsWith("/config") ||
     location.pathname === "/perfil";
   return (
     <div className={`min-h-screen bg-bg text-textPrimary font-body ${hideTabBar ? "" : "pb-24"}`}>
       <AnimatedRoutes />
-      {!hideTabBar && (
-        <>
-          <ActiveWorkoutBar />
-          <TabBar />
-        </>
-      )}
+      {!hideTabBar && <TabBar />}
     </div>
   );
 }

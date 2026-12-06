@@ -5,8 +5,18 @@
 @tailwind utilities;
 
 :root {
-  --accent: #c8f751;
-  --accent-dim: #a3d43e;
+  --bg-rgb: 8 8 12;
+  --surface-rgb: 18 18 26;
+  --surface2-rgb: 26 26 38;
+  --border-rgb: 38 38 54;
+  --text-primary-rgb: 245 245 250;
+  --text-secondary-rgb: 148 148 168;
+  --accent-rgb: 139 92 246;
+  --accent-dim-rgb: 109 40 217;
+  --accent: #8b5cf6;
+  --accent-dim: #6d28d9;
+  --glass-bg: rgba(14, 14, 20, 0.88);
+  --card-highlight: rgba(255, 255, 255, 0.05);
 }
 
 * {
@@ -15,8 +25,10 @@
 
 body {
   margin: 0;
-  background: #0d0f0e;
+  background: rgb(var(--bg-rgb));
+  color: rgb(var(--text-primary-rgb));
   font-family: 'Inter', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 #root {
@@ -37,11 +49,32 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2f2c;
+  background: rgb(var(--border-rgb));
   border-radius: 999px;
 }
 
 .num {
   font-family: 'Space Grotesk', sans-serif;
   font-variant-numeric: tabular-nums;
+}
+
+.card-telemetry {
+  background: rgb(var(--surface-rgb));
+  border: 1px solid rgb(var(--border-rgb));
+  box-shadow: inset 0 1px 0 0 var(--card-highlight), 0 8px 24px -12px rgba(0, 0, 0, 0.35);
+}
+
+.glass-dock {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(var(--border-rgb) / 0.85);
+  box-shadow: inset 0 1px 0 0 var(--card-highlight), 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+}
+
+.hero-telemetry {
+  background:
+    radial-gradient(120% 100% at 100% 0%, rgb(var(--accent-rgb) / 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, rgb(var(--surface-rgb)) 0%, rgb(var(--surface2-rgb) / 0.65) 100%);
+  box-shadow: inset 0 1px 0 0 var(--card-highlight), 0 14px 32px -14px rgb(var(--accent-rgb) / 0.18);
 }

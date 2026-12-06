@@ -128,7 +128,7 @@ export const db = {
   },
 
   // ---- Tema do app (cor de destaque escolhida pelo usuário) ----
-  getTheme: () => read(KEYS.THEME, { accent: "#c8f751", accentDim: "#a3d43e" }),
+  getTheme: () => read(KEYS.THEME, { accent: "#8b5cf6", accentDim: "#6d28d9", surfaceId: "obsidian" }),
   saveTheme: (theme) => {
     write(KEYS.THEME, theme);
     return theme;

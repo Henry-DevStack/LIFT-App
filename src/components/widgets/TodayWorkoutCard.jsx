@@ -40,18 +40,19 @@ export default function TodayWorkoutCard() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
       className={`rounded-xl2 p-4 border ${
-        alreadyDone ? "bg-surface border-border" : "bg-accent/10 border-accent/40"
+        alreadyDone ? "card-telemetry" : "hero-telemetry border-accent/40"
       }`}
     >
       <div className="flex items-center justify-between mb-3">
-        <span className="text-[10px] font-medium text-textSecondary uppercase tracking-wide">
+        <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold text-textSecondary uppercase tracking-wider">
+          {!alreadyDone && <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />}
           {alreadyDone ? "Treino de hoje — concluído" : "Treino de hoje"}
         </span>
         {alreadyDone && <Check size={14} className="text-accent" />}
       </div>
 
-      <p className="font-display text-lg font-semibold leading-tight mb-1">{workout.name}</p>
-      <p className="text-textSecondary text-xs mb-3">
+      <p className="font-display text-xl font-bold leading-tight mb-1">{workout.name}</p>
+      <p className="text-textSecondary text-xs mb-3.5">
         {exercises.length} {exercises.length === 1 ? "exercício" : "exercícios"}
       </p>
 
@@ -72,8 +73,10 @@ export default function TodayWorkoutCard() {
       <Link to={`/treinos/${workout.id}/executar`}>
         <motion.div
           whileTap={{ scale: 0.98 }}
-          className={`w-full font-semibold py-3 rounded-xl2 flex items-center justify-center gap-2 text-sm ${
-            alreadyDone ? "border border-border text-textSecondary" : "bg-accent text-bg"
+          className={`w-full font-semibold py-3.5 rounded-xl2 flex items-center justify-center gap-2 text-sm transition-shadow ${
+            alreadyDone
+              ? "border border-border text-textSecondary hover:text-textPrimary"
+              : "bg-accent text-bg shadow-lg shadow-accent/20"
           }`}
         >
           {alreadyDone ? (

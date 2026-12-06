@@ -5,14 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: "#0d0f0e",
-        surface: "#161917",
-        surface2: "#1e2220",
-        border: "#2a2f2c",
-        accent: "var(--accent)",
-        accentDim: "var(--accent-dim)",
-        textPrimary: "#f2f4f1",
-        textSecondary: "#9aa39a",
+        bg: "rgb(var(--bg-rgb) / <alpha-value>)",
+        surface: "rgb(var(--surface-rgb) / <alpha-value>)",
+        surface2: "rgb(var(--surface2-rgb) / <alpha-value>)",
+        border: "rgb(var(--border-rgb) / <alpha-value>)",
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
+        accentDim: "rgb(var(--accent-dim-rgb) / <alpha-value>)",
+        textPrimary: "rgb(var(--text-primary-rgb) / <alpha-value>)",
+        textSecondary: "rgb(var(--text-secondary-rgb) / <alpha-value>)",
       },
       fontFamily: {
         display: ["'Space Grotesk'", "sans-serif"],

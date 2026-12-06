@@ -52,7 +52,7 @@ export default function WeekAgenda({ showNutrition = false }) {
   }
 
   return (
-    <div className="bg-surface border border-border rounded-xl2 p-4">
+    <div className="card-telemetry rounded-xl2 p-4">
       {/* Navegação de semana */}
       <div className="flex items-center justify-between mb-3">
         <motion.button whileTap={{ scale: 0.85 }} onClick={() => changeWeek(-1)} className="text-textSecondary p-1">

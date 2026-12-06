@@ -37,7 +37,7 @@ export default function SupplementsWidget() {
 
   if (supplements.length === 0) {
     return (
-      <div className="bg-surface border border-border rounded-xl2 p-4">
+      <div className="card-telemetry rounded-xl2 p-4">
         <div className="flex items-center gap-2 mb-2">
           <Droplets size={16} className="text-accent" />
           <span className="text-xs font-medium text-textSecondary uppercase tracking-wide">Água</span>

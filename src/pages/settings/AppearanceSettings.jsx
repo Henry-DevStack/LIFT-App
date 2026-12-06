@@ -1,24 +1,72 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check, Palette } from "lucide-react";
+import { Check, Palette, Sparkles } from "lucide-react";
 import { db } from "../../services/storage";
-import { ACCENT_PRESETS, setAccent } from "../../services/theme";
+import { ACCENT_PRESETS, SURFACE_THEMES, setAccent, setSurfaceTheme } from "../../services/theme";
 import SettingsLayout from "../../components/layout/SettingsLayout";
 
 export default function AppearanceSettings() {
-  const [theme, setTheme] = useState(db.getTheme());
+  const [theme, setTheme] = useState(() => ({
+    surfaceId: "obsidian",
+    ...db.getTheme(),
+  }));
 
   function handlePickColor(hex) {
     setTheme(setAccent(hex));
   }
 
+  function handlePickSurface(surfaceId) {
+    setTheme(setSurfaceTheme(surfaceId));
+  }
+
   return (
     <SettingsLayout
       title="Aparência"
-      description="A cor escolhida vale para todo o app: botões, gráficos, anéis de progresso e destaques."
+      description="Personalize a atmosfera do LIFT e a cor de destaque usada em botões, gráficos e anéis."
     >
-      {/* Tema */}
-      <div className="bg-surface border border-border rounded-xl2 p-4">
+      {/* Atmosfera / Tema de superfícies */}
+      <div className="card-telemetry rounded-xl2 p-4 mb-4">
+        <div className="flex items-center gap-2 mb-3">
+          <Sparkles size={16} className="text-accent" />
+          <span className="text-xs font-medium text-textSecondary uppercase tracking-wide">
+            Atmosfera
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-2.5">
+          {SURFACE_THEMES.map((preset) => {
+            const active = (theme.surfaceId || "obsidian") === preset.id;
+            return (
+              <motion.button
+                key={preset.id}
+                whileTap={{ scale: 0.97 }}
+                onClick={() => handlePickSurface(preset.id)}
+                className={`p-3 rounded-xl2 border text-left transition-colors ${
+                  active ? "border-accent bg-accent/10" : "border-border bg-surface2/60"
+                }`}
+              >
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className="w-4 h-4 rounded-full border border-white/15"
+                      style={{ backgroundColor: preset.preview[0] }}
+                    />
+                    <span
+                      className="w-4 h-4 rounded-full border border-white/15 -ml-2.5"
+                      style={{ backgroundColor: preset.preview[1] }}
+                    />
+                  </div>
+                  {active && <Check size={14} className="text-accent" />}
+                </div>
+                <p className="text-xs font-semibold text-textPrimary">{preset.name}</p>
+                <p className="text-[10px] text-textSecondary leading-snug mt-0.5">{preset.description}</p>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Cor de destaque */}
+      <div className="card-telemetry rounded-xl2 p-4">
         <div className="flex items-center gap-2 mb-3">
           <Palette size={16} className="text-accent" />
           <span className="text-xs font-medium text-textSecondary uppercase tracking-wide">
